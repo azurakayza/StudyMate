@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Study Progress - StudyMate</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>StudyMate.</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/tasks">My Tasks</a>
+        <a href="/calendar">Academic Calendar</a>
+        <a href="/schedule">Schedule</a>
+        <a href="/progress" class="active">Study Progress</a>
+        <a href="/profile">My Profile</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Study Progress</h1>
+
+        <p class="subtitle">
+            Track your academic achievements and learning progress.
+        </p>
+
+        <!-- SUMMARY CARDS -->
+        <div class="cards">
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h2>{{ total_tasks }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Completed Tasks</h3>
+                <h2>{{ completed_tasks }}</h2>
+            </div>
+
+            <div class="card">
+                <h3>Pending Tasks</h3>
+                <h2>{{ pending_tasks }}</h2>
+            </div>
+
+        </div>
+
+        <!-- OVERALL PROGRESS -->
+        <div class="section">
+
+            <h2>Overall Progress</h2>
+
+            <h1>{{ progress }}%</h1>
+
+            <div class="progress-container">
+
+                <div
+                    class="progress-bar"
+                    style="--progress: {{ progress }}%;"
+                ></div>
+
+            </div>
+
+            <p class="subtitle">
+                Keep going! Every completed task brings you closer to your goals.
+            </p>
+
+        </div>
+
+        <!-- MOTIVATION SECTION -->
+        <div class="section">
+
+            <h2>Keep Moving Forward!</h2>
+
+            <p>
+                Small progress is still progress.
+                Stay consistent, manage your time, and keep improving
+                your academic journey with StudyMate.
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

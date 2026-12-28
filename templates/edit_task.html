@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Edit Task - StudyMate</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>StudyMate.</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/tasks" class="active">My Tasks</a>
+        <a href="/calendar">Academic Calendar</a>
+        <a href="/schedule">Schedule</a>
+        <a href="/progress">Study Progress</a>
+        <a href="/profile">My Profile</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Edit Task</h1>
+
+        <p class="subtitle">
+            Update your assignment information.
+        </p>
+
+        <!-- EDIT TASK FORM -->
+        <div class="section">
+
+            <h2>Update Assignment</h2>
+
+            <form action="{{ url_for('update_task', task_id=task.id) }}" method="POST">
+
+                <!-- COURSE -->
+                <p>Nama Mata Kuliah</p>
+
+                <input
+                    type="text"
+                    name="course"
+                    value="{{ task.course }}"
+                    placeholder="Nama mata kuliah"
+                    required
+                >
+
+                <!-- TITLE -->
+                <p>Nama Tugas</p>
+
+                <input
+                    type="text"
+                    name="title"
+                    value="{{ task.title }}"
+                    placeholder="Nama tugas"
+                    required
+                >
+
+                <!-- DEADLINE -->
+                <p>Deadline</p>
+
+                <input
+                    type="date"
+                    name="deadline"
+                    value="{{ task.deadline }}"
+                    required
+                >
+
+                <!-- PRIORITY -->
+                <p>Prioritas Tugas</p>
+
+                <select name="priority" required>
+
+                    <option value="High"
+                        {% if task.priority == "High" %}selected{% endif %}>
+                        High Priority
+                    </option>
+
+                    <option value="Medium"
+                        {% if task.priority == "Medium" %}selected{% endif %}>
+                        Medium Priority
+                    </option>
+
+                    <option value="Low"
+                        {% if task.priority == "Low" %}selected{% endif %}>
+                        Low Priority
+                    </option>
+
+                </select>
+
+                <!-- DESCRIPTION -->
+                <p>Deskripsi Tugas</p>
+
+                <textarea
+                    name="description"
+                    placeholder="Tuliskan deskripsi tugas..."
+                >{{ task.description or "" }}</textarea>
+
+                <br><br>
+
+                <!-- BUTTONS -->
+                <button type="submit">
+                    Save Changes
+                </button>
+
+                <a href="/tasks" class="cancel-button">
+                    Cancel
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,354 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard - StudyMate</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+
+        <h2>StudyMate.</h2>
+
+        <a href="/" class="active">Dashboard</a>
+        <a href="/tasks">My Tasks</a>
+        <a href="/calendar">Academic Calendar</a>
+        <a href="/schedule">Schedule</a>
+        <a href="/progress">Study Progress</a>
+        <a href="/profile">My Profile</a>
+        <a href="/focus-timer">Focus Timer</a>
+
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <h1>Dashboard</h1>
+
+        <p class="subtitle">
+            Welcome back! Let's organize your study activities.
+        </p>
+
+        <!-- PERSONAL PROFILE CARD -->
+        <div class="profile-welcome-card">
+
+            <div class="welcome-profile-photo">
+
+                {% if profile.photo %}
+
+                    <img
+                        src="{{ url_for('static', filename='uploads/' + profile.photo) }}"
+                        alt="Foto Profil"
+                    >
+
+                {% else %}
+
+                    <div class="welcome-profile-initial">
+                        {{ profile.name[0]|upper }}
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+            <div class="welcome-profile-info">
+
+                <p class="welcome-label">WELCOME TO STUDYMATE</p>
+
+                <h2>Halo, {{ profile.name }}!</h2>
+
+                <p>
+                    {{ profile.program_study or 'Mahasiswa' }}
+                </p>
+
+                <p>
+                    NIM: {{ profile.nim or 'Belum diisi' }}
+                </p>
+
+                <a href="/profile" class="welcome-edit-button">
+                    Edit Profile
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- NOTIFICATION ALERT -->
+        <div class="section">
+
+            <h2>Notifications</h2>
+
+            {% if overdue_tasks|length > 0 %}
+
+                <div class="notification-alert notification-danger">
+                    <h3>Deadline Passed!</h3>
+                    <p>
+                        Kamu memiliki {{ overdue_tasks|length }}
+                        tugas yang belum diselesaikan dan sudah melewati deadline.
+                    </p>
+                    <a href="/tasks">Check Your Tasks →</a>
+                </div>
+
+            {% elif today_tasks|length > 0 %}
+
+                <div class="notification-alert notification-warning">
+                    <h3>Deadline Today!</h3>
+                    <p>
+                        Ada {{ today_tasks|length }}
+                        tugas yang harus segera kamu selesaikan hari ini.
+                    </p>
+                    <a href="/tasks">View Tasks →</a>
+                </div>
+
+            {% else %}
+
+                <div class="notification-alert notification-success">
+                    <h3>You're Doing Great!</h3>
+                    <p>
+                        Tidak ada tugas yang terlambat atau harus dikumpulkan hari ini.
+                        Tetap pertahankan produktivitasmu!
+                    </p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+        <!-- STATISTICS -->
+        <div class="dashboard-cards">
+
+            <div class="card">
+                <h3>Total Tasks</h3>
+                <h1>{{ total_tasks }}</h1>
+                <p>All assignments</p>
+            </div>
+
+            <div class="card">
+                <h3>Completed</h3>
+                <h1>{{ completed_tasks }}</h1>
+                <p>Finished assignments</p>
+            </div>
+
+            <div class="card">
+                <h3>Pending</h3>
+                <h1>{{ pending_tasks }}</h1>
+                <p>Unfinished assignments</p>
+            </div>
+
+        </div>
+
+        <!-- STUDY PROGRESS -->
+        <div class="section">
+
+            <h2>Overall Study Progress</h2>
+
+            <div class="progress-info">
+                <span>Completion Rate</span>
+                <strong>{{ progress_percentage }}%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div
+                    class="progress-fill"
+                    style="width: {{ progress_percentage }}%;">
+                </div>
+            </div>
+
+            <p>
+                {{ completed_tasks }} of {{ total_tasks }} tasks completed.
+            </p>
+
+        </div>
+
+        <!-- DEADLINE REMINDER -->
+        <div class="section">
+
+            <h2>Deadline Reminder</h2>
+
+            <p class="subtitle">
+                Keep track of your assignments and avoid missing deadlines.
+            </p>
+
+            <!-- OVERDUE TASKS -->
+            <div class="deadline-group">
+
+                <h3 class="deadline-overdue">
+                    Overdue Tasks ({{ overdue_tasks|length }})
+                </h3>
+
+                {% for task in overdue_tasks %}
+
+                    <div class="task-item">
+                        <h3>{{ task.course }}</h3>
+                        <h2>{{ task.title }}</h2>
+                        <p>Deadline: {{ task.deadline }}</p>
+
+                        <span class="priority high">Overdue</span>
+
+                        <div class="task-actions">
+                            <a href="/edit/{{ task.id }}">Edit Task</a>
+
+                            <a href="/complete/{{ task.id }}"
+                               onclick="return confirm('Apakah kamu yakin tugas ini sudah selesai?')">
+                                Mark as Completed
+                            </a>
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <p>Tidak ada tugas yang terlambat. Bagus!</p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- DUE TODAY -->
+            <div class="deadline-group">
+
+                <h3 class="deadline-today">
+                    Due Today ({{ today_tasks|length }})
+                </h3>
+
+                {% for task in today_tasks %}
+
+                    <div class="task-item">
+                        <h3>{{ task.course }}</h3>
+                        <h2>{{ task.title }}</h2>
+                        <p>Deadline: {{ task.deadline }}</p>
+
+                        <span class="priority medium">Due Today</span>
+
+                        <div class="task-actions">
+                            <a href="/edit/{{ task.id }}">Edit Task</a>
+
+                            <a href="/complete/{{ task.id }}"
+                               onclick="return confirm('Apakah kamu yakin tugas ini sudah selesai?')">
+                                Mark as Completed
+                            </a>
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <p>Tidak ada tugas dengan deadline hari ini.</p>
+
+                {% endfor %}
+
+            </div>
+
+            <!-- UPCOMING TASKS -->
+            <div class="deadline-group">
+
+                <h3 class="deadline-upcoming">
+                    Upcoming Tasks ({{ upcoming_tasks|length }})
+                </h3>
+
+                {% for task in upcoming_tasks %}
+
+                    <div class="task-item">
+                        <h3>{{ task.course }}</h3>
+                        <h2>{{ task.title }}</h2>
+                        <p>Deadline: {{ task.deadline }}</p>
+
+                        {% if task.priority == "High" %}
+                            <span class="priority high">High Priority</span>
+                        {% elif task.priority == "Medium" %}
+                            <span class="priority medium">Medium Priority</span>
+                        {% else %}
+                            <span class="priority low">Low Priority</span>
+                        {% endif %}
+
+                        <div class="task-actions">
+                            <a href="/edit/{{ task.id }}">Edit Task</a>
+
+                            <a href="/complete/{{ task.id }}"
+                               onclick="return confirm('Apakah kamu yakin tugas ini sudah selesai?')">
+                                Mark as Completed
+                            </a>
+                        </div>
+                    </div>
+
+                {% else %}
+
+                    <p>Tidak ada tugas mendatang.</p>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+        <!-- RECENT TASKS -->
+        <div class="section">
+
+            <h2>Recent Assignments</h2>
+
+            {% for task in recent_tasks %}
+
+                <div class="task-item">
+                    <h3>{{ task.course }}</h3>
+                    <h2>{{ task.title }}</h2>
+                    <p>Deadline: {{ task.deadline }}</p>
+
+                    {% if task.completed == 1 %}
+                        <p class="status-completed">Completed</p>
+                    {% else %}
+                        <p class="status-pending">Pending</p>
+                    {% endif %}
+                </div>
+
+            {% else %}
+
+                <p>Belum ada tugas yang ditambahkan.</p>
+
+            {% endfor %}
+
+            <a href="/tasks">View All Tasks →</a>
+
+        </div>
+
+        <!-- RECENT SCHEDULE -->
+        <div class="section">
+
+            <h2>Upcoming Class Schedule</h2>
+
+            {% for schedule in recent_schedules %}
+
+                <div class="task-item">
+                    <h3>{{ schedule.course }}</h3>
+                    <p>{{ schedule.day }}</p>
+
+                    <p>
+                        {{ schedule.start_time }} -
+                        {{ schedule.end_time }}
+                    </p>
+
+                    <p>Room: {{ schedule.room }}</p>
+                </div>
+
+            {% else %}
+
+                <p>Belum ada jadwal kuliah yang ditambahkan.</p>
+
+            {% endfor %}
+
+            <a href="/schedule">View Schedule →</a>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Focus Timer - StudyMate</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>StudyMate.</h2>
+
+        <a href="/">Dashboard</a>
+        <a href="/tasks">My Tasks</a>
+        <a href="/calendar">Academic Calendar</a>
+        <a href="/schedule">Schedule</a>
+        <a href="/progress">Study Progress</a>
+        <a href="/profile">My Profile</a>
+        <a href="/focus-timer" class="active">Focus Timer</a>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="header">
+            <h1>Focus Timer</h1>
+            <p>Luangkan waktu untuk fokus dan tingkatkan produktivitas belajarmu.</p>
+        </div>
+
+        <div class="focus-container">
+
+            <div class="focus-card">
+
+                <p class="focus-label">STUDYMATE POMODORO</p>
+
+                <h2 id="timer-mode">Focus Time</h2>
+
+                <div class="timer-circle">
+                    <div id="timer-display">25:00</div>
+                </div>
+
+                <p class="focus-description" id="timer-description">
+                    Saatnya fokus mengerjakan tugas!
+                </p>
+
+                <div class="timer-settings">
+
+                    <label for="focus-duration">
+                        Durasi Belajar
+                    </label>
+
+                    <select id="focus-duration">
+                        <option value="25">25 Menit</option>
+                        <option value="30">30 Menit</option>
+                        <option value="45">45 Menit</option>
+                        <option value="60">60 Menit</option>
+                    </select>
+
+                </div>
+
+                <div class="timer-buttons">
+
+                    <button id="start-button" onclick="startTimer()">
+                        Start
+                    </button>
+
+                    <button id="pause-button" onclick="pauseTimer()">
+                        Pause
+                    </button>
+
+                    <button id="reset-button" onclick="resetTimer()">
+                        Reset
+                    </button>
+
+                </div>
+
+                <div class="session-info">
+
+                    <div class="session-box">
+                        <h3 id="session-count">0</h3>
+                        <p>Sesi Selesai</p>
+                    </div>
+
+                    <div class="session-box">
+                        <h3>5</h3>
+                        <p>Menit Istirahat</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

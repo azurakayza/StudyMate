@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Calendar - StudyMate</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <h2>StudyMate</h2>
+        <p>Academic Planner</p>
+
+        <nav>
+            <a href="/">Dashboard</a>
+            <a href="/tasks">My Tasks</a>
+            <a href="/calendar" class="active">Academic Calendar</a>
+            <a href="/schedule">Schedule</a>
+            <a href="/progress">Study Progress</a>
+            <a href="/profile">My Profile</a>
+            <a href="/focus-timer">Focus Timer</a>
+        </nav>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-content">
+
+        <div class="page-header">
+            <h1>Academic Calendar</h1>
+            <p>Kelola dan pantau deadline tugas kuliahmu.</p>
+        </div>
+
+        <!-- CALENDAR -->
+        <div class="calendar-container">
+
+            <div class="calendar-header">
+                <a href="{{ url_for('academic_calendar', year=previous_year, month=previous_month) }}">
+                    &#10094; Previous
+                </a>
+
+                <h2>{{ month_name }} {{ year }}</h2>
+
+                <a href="{{ url_for('academic_calendar', year=next_year, month=next_month) }}">
+                    Next &#10095;
+                </a>
+            </div>
+
+            <table class="academic-calendar">
+                <thead>
+                    <tr>
+                        <th>Monday</th>
+                        <th>Tuesday</th>
+                        <th>Wednesday</th>
+                        <th>Thursday</th>
+                        <th>Friday</th>
+                        <th>Saturday</th>
+                        <th>Sunday</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for week in weeks %}
+                    <tr>
+                        {% for day in week %}
+                        <td>
+                            {% if day != 0 %}
+
+                            <div class="calendar-day-number
+                                {% if today == '%04d-%02d-%02d'|format(year, month, day) %}
+                                current-day
+                                {% endif %}">
+                                {{ day }}
+                            </div>
+
+                            {% for task in tasks_by_date.get(day, []) %}
+                            <div class="calendar-task priority-{{ task.priority|lower }}">
+                                <strong>{{ task.title }}</strong>
+                                <small>{{ task.course }}</small>
+                            </div>
+                            {% endfor %}
+
+                            {% endif %}
+                        </td>
+                        {% endfor %}
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+
+            <div class="calendar-legend">
+                <span><i class="legend-high"></i> High Priority</span>
+                <span><i class="legend-medium"></i> Medium Priority</span>
+                <span><i class="legend-low"></i> Low Priority</span>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
